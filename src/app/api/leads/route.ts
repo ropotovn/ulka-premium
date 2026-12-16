@@ -51,8 +51,9 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: 476641608, text: lines.join("\n"), disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(8000),
       });
-      if (!resp.ok) throw new Error(`Telegram ${resp.status}`);
+      if (!resp.ok) throw new Error(`Telegram ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
       return NextResponse.json({ ok: true });
     } catch (e) {
       console.error("lead telegram failed", e);
