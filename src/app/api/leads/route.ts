@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendMail } from "@/lib/mail";
 import { db, hasDatabase } from "@/db";
 import { leads } from "@/db/schema";
 
@@ -30,30 +31,64 @@ export async function POST(req: Request) {
   if (!childAge) return NextResponse.json({ ok: false, errors: { childAge: "Выберите возраст ребёнка." } }, { status: 422 });
   if (!interests) return NextResponse.json({ ok: false, errors: { interests: "Отметьте хотя бы один интерес." } }, { status: 422 });
 
-  // No database attached: deliver the lead straight to Telegram (ULKA team chat).
+  // No database attached (preview / static-demo deployment): e-mail the lead to the team,
+  // with a confirmation copy to the parent if the contact contains an e-mail address.
   if (!hasDatabase) {
+    const lines = [
+      "Новая заявка с сайта ULKA",
+      "",
+      `Контакт: ${contact}`,
+      email ? `E-mail: ${email}` : "E-mail: не указан",
+      `Кто: ${role === "organization" ? "школа или центр" : "родитель"}`,
+      `Возраст ребёнка: ${childAge}`,
+      `Интересы: ${interests}`,
+      `Цели: ${goals || "не выбраны"}`,
+      `Источник: ${source}`,
+      `Время: ${new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" })} (МСК)`,
+    ];
+    try {
+      await sendMail({
+        to: "ropotovnr@gmail.com",
+        subject: `ULKA — новая заявка: ${contact}`.slice(0, 120),
+        text: lines.join("\n"),
+        replyTo: email ?? undefined,
+      });
+      if (email) {
+        try {
+          await sendMail({
+            to: email,
+            subject: "ULKA — заявка получена",
+            text: [
+              "Здравствуйте!",
+              "",
+              "Спасибо, ваша заявка на первую миссию ULKA получена. Мы свяжемся с вами, чтобы подобрать миссию под возраст и интересы ребёнка.",
+              "",
+              "А пока можно пройти демо-миссию прямо на сайте: https://ulka-platform.ru/mission",
+              "",
+              "Команда ULKA",
+            ].join("\n"),
+          });
+        } catch (e) {
+          console.error("auto-reply failed", e);
+        }
+      }
+      return NextResponse.json({ ok: true });
+    } catch (e) {
+      console.error("lead email failed", e);
+    }
+    // Backup channel: Telegram team chat.
     try {
       const token = process.env.TELEGRAM_BOT_TOKEN_B64
         ? Buffer.from(process.env.TELEGRAM_BOT_TOKEN_B64, "base64").toString("utf8")
         : process.env.TELEGRAM_BOT_TOKEN;
       if (!token) throw new Error("Telegram token is not configured");
-      const lines = [
-        "ULKA — новая заявка",
-        `Контакт: ${contact}`,
-        email ? `E-mail: ${email}` : "",
-        `Роль: ${role === "organization" ? "организация" : "родитель"}`,
-        `Возраст ребёнка: ${childAge}`,
-        `Интересы: ${interests}`,
-        goals ? `Цели: ${goals}` : "",
-        `Источник: ${source}`,
-      ].filter(Boolean);
       const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: 476641608, text: lines.join("\n"), disable_web_page_preview: true }),
         signal: AbortSignal.timeout(8000),
       });
-      if (!resp.ok) throw new Error(`Telegram ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
+      if (!resp.ok) throw new Error(`Telegram ${resp.status}`);
       return NextResponse.json({ ok: true });
     } catch (e) {
       console.error("lead telegram failed", e);
