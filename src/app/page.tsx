@@ -95,22 +95,20 @@ export default function HomePage() {
 
       {/* Проблема */}
       <section className="section on-ink">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
-            <h2 className="h1" data-reveal>
-              Вы вкладываете в ребёнка всё. Но мир меняется{" "}
-              <Scribble>
-                <span className="accent">быстрее</span>
-              </Scribble>
-              .
-            </h2>
-            <p className="lead muted" style={{ maxWidth: "44ch" }} data-reveal data-delay="1">
-              Сегодня — ветеринар. Завтра — кто-то ещё. Менять увлечения не слабость: так ребёнок исследует мир.
+        <div className="wrap grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+          <h2 className="h1" data-reveal>
+            Вы вкладываете в ребёнка всё. Но мир меняется{" "}
+            <Scribble>
+              <span className="accent">быстрее</span>
+            </Scribble>
+            .
+          </h2>
+          <div className="problem-takeaway" data-reveal data-delay="1">
+            <p className="h2" style={{ fontSize: "clamp(1.4rem,2vw,1.85rem)", lineHeight: 1.2, fontWeight: 700 }}>
+              Остаётся одно:
             </p>
-          </div>
-          <div style={{ marginTop: "clamp(32px,4vw,52px)", paddingTop: "clamp(24px,3vw,36px)", borderTop: "2px solid rgba(255,255,255,.3)" }}>
-            <p className="h2" data-reveal data-delay="1" style={{ fontSize: "clamp(1.7rem,3.1vw,2.7rem)", maxWidth: "46ch" }}>
-              Остаётся одно: <span className="accent">решать, договариваться, не сдаваться.</span>
+            <p className="accent" style={{ marginTop: 8, fontSize: "clamp(1.9rem,2.9vw,2.6rem)", lineHeight: 1.08 }}>
+              решать, договариваться, не сдаваться.
             </p>
           </div>
         </div>

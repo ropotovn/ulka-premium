@@ -364,3 +364,17 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .on-blue .acc { border-color: rgba(255, 255, 255, 0.45); }
 .on-blue .acc:last-child { border-bottom-color: rgba(255, 255, 255, 0.45); }
 .on-blue .acc > p { color: rgba(255, 255, 255, 0.86); }
+
+/* вывод в блоке «мир меняется быстрее» */
+.problem-takeaway {
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+  padding-top: clamp(18px, 2vw, 24px);
+}
+@media (min-width: 1024px) {
+  .problem-takeaway {
+    border-top: 0;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    padding-top: 0;
+    padding-left: clamp(24px, 3vw, 40px);
+  }
+}
