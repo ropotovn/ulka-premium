@@ -122,7 +122,6 @@ a, button, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 2px solid var(--ink);
   padding-top: env(safe-area-inset-top);
 }
 .site-header__row { display: flex; align-items: center; justify-content: space-between; height: var(--hh); gap: 16px; }
@@ -344,11 +343,13 @@ h1, h2, h3 { overflow-wrap: break-word; }
 /* Scroll progress — тонкая розовая полоска вверху страницы */
 .scroll-progress {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 4px;
-  z-index: 90;
+  left: 0;
+  right: 0;
+  top: calc(env(safe-area-inset-top) + var(--hh));
+  height: 3px;
+  z-index: 99;
   pointer-events: none;
-  background: rgba(23, 19, 49, 0.10);
+  background: rgba(255, 46, 147, 0.16);
 }
 .scroll-progress i {
   display: block;
