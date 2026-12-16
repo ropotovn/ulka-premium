@@ -30,27 +30,32 @@ export async function POST(req: Request) {
   if (!childAge) return NextResponse.json({ ok: false, errors: { childAge: "Выберите возраст ребёнка." } }, { status: 422 });
   if (!interests) return NextResponse.json({ ok: false, errors: { interests: "Отметьте хотя бы один интерес." } }, { status: 422 });
 
-  // If no database is attached (preview deployment), deliver the lead by e-mail via FormSubmit.
+  // No database attached: deliver the lead straight to Telegram (ULKA team chat).
   if (!hasDatabase) {
     try {
-      const resp = await fetch("https://formsubmit.co/ajax/ropotovnr@gmail.com", {
+      const token = process.env.TELEGRAM_BOT_TOKEN_B64
+        ? Buffer.from(process.env.TELEGRAM_BOT_TOKEN_B64, "base64").toString("utf8")
+        : process.env.TELEGRAM_BOT_TOKEN;
+      if (!token) throw new Error("Telegram token is not configured");
+      const lines = [
+        "ULKA — новая заявка",
+        `Контакт: ${contact}`,
+        email ? `E-mail: ${email}` : "",
+        `Роль: ${role === "organization" ? "организация" : "родитель"}`,
+        `Возраст ребёнка: ${childAge}`,
+        `Интересы: ${interests}`,
+        goals ? `Цели: ${goals}` : "",
+        `Источник: ${source}`,
+      ].filter(Boolean);
+      const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `ULKA — новая заявка (${source})`,
-          contact,
-          email: email ?? "",
-          role,
-          child_age: childAge,
-          interests,
-          goals,
-          source,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: 476641608, text: lines.join("\n"), disable_web_page_preview: true }),
       });
-      if (!resp.ok) throw new Error(`FormSubmit ${resp.status}`);
+      if (!resp.ok) throw new Error(`Telegram ${resp.status}`);
       return NextResponse.json({ ok: true });
     } catch (e) {
-      console.error("lead email failed", e);
+      console.error("lead telegram failed", e);
       return NextResponse.json({ ok: false, errors: { form: "Сервер временно недоступен. Попробуйте через минуту." } }, { status: 500 });
     }
   }
