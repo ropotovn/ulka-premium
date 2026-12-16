@@ -359,3 +359,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
   transform-origin: 0 50%;
   will-change: transform;
 }
+
+/* аккордеон «Найдём и поддержим суперсилы» на синем фоне */
+.on-blue .acc { border-color: rgba(255, 255, 255, 0.45); }
+.on-blue .acc:last-child { border-bottom-color: rgba(255, 255, 255, 0.45); }
+.on-blue .acc > p { color: rgba(255, 255, 255, 0.86); }

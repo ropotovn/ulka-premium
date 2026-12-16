@@ -57,9 +57,6 @@ export default function HomePage() {
                 Как это работает
               </a>
             </div>
-            <p className="muted small" style={{ marginTop: 16 }}>
-              30 минут · без оценок · демо открывается сразу, без регистрации
-            </p>
           </div>
 
           <div className="on-blue relative" style={{ borderRadius: 28, padding: "clamp(20px,3.5vw,40px)", border: "2px solid var(--ink)" }} data-reveal="scale">
@@ -232,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* Суперсилы: пункты открываются вниз */}
-      <section id="superpowers" className="section on-white" style={{ borderTop: "2px solid var(--ink)" }}>
+      <section id="superpowers" className="section on-blue">
         <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             <h2 className="display" style={{ fontSize: "clamp(2.4rem,5.4vw,4.4rem)" }} data-reveal>
