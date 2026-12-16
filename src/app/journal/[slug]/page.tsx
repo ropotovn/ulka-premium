@@ -26,7 +26,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <header className={a.tone === "blue" ? "on-blue" : "on-ink"} style={{ paddingBlock: "clamp(24px,4vw,56px) clamp(32px,5vw,72px)" }}>
         <div className="wrap">
           <nav aria-label="Хлебные крошки" className="small" style={{ fontWeight: 700 }}>
-            <Link href="/journal" className="link">← Журнал</Link>
+            <Link href="/journal" className="link">← Блог</Link>
             <span aria-hidden="true"> / </span>
             <Link href={`/journal?aud=${a.audience}`} className="link">{AUDIENCE_LABEL[a.audience]}</Link>
           </nav>

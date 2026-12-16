@@ -2,10 +2,8 @@ import Link from "next/link";
 import { Sign } from "./graphics";
 
 const LINKS = [
-  { href: "/about", label: "Кто мы такие" },
-  { href: "/journal", label: "Журнал" },
-  { href: "/about#principles", label: "О нас" },
-  { href: "/cabinet", label: "Личный кабинет" },
+  { href: "/about", label: "О нас" },
+  { href: "/journal", label: "Блог" },
 ];
 
 export function Footer() {
@@ -36,7 +34,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between" style={{ borderTop: "2px solid rgba(255,255,255,.25)", paddingTop: 24 }}>
           <Link href="/mission" className="btn btn--pink btn--sm" style={{ justifySelf: "start" }}>
-            Попробовать первую миссию <span className="arrow" aria-hidden="true">→</span>
+            Выбрать миссию <span className="arrow" aria-hidden="true">→</span>
           </Link>
           <p className="muted small">© {new Date().getFullYear()} ULKA. Демо-версия: результаты миссий хранятся только в вашем браузере.</p>
         </div>

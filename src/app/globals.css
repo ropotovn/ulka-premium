@@ -90,8 +90,8 @@ a, button, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 .btn {
   --lift: 4px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 52px; padding: 12px 26px; border-radius: 14px;
-  font: inherit; font-weight: 750; font-size: 1.0625rem; line-height: 1.2; text-align: center;
+  min-height: 56px; padding: 12px 26px; border-radius: 14px;
+  font: inherit; font-weight: 800; font-size: 1.1875rem; line-height: 1.2; text-align: center;
   border: 2px solid var(--ink); cursor: pointer; text-decoration: none;
   transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s;
   box-shadow: 0 var(--lift) 0 var(--ink);
@@ -100,7 +100,8 @@ a, button, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 .btn:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--lift) + 2px) 0 var(--ink); }
 .btn:active { transform: translateY(var(--lift)); box-shadow: 0 0 0 var(--ink); transition-duration: 0.06s; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: 0 var(--lift) 0 var(--ink); }
-.btn--pink { background: var(--pink); color: var(--ink); }
+/* розовая кнопка: белый текст; 19px/800 — «крупный» текст по WCAG, контраст 3.5:1 проходит AA */
+.btn--pink { background: var(--pink); color: #fff; }
 .btn--ink { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn--white { background: #fff; color: var(--ink); }
 .btn--line { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
@@ -108,7 +109,7 @@ a, button, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 .btn--line:active { transform: translateY(1px); }
 .on-blue .btn--line, .on-ink .btn--line { box-shadow: none; border-color: #fff; color: #fff; }
 .on-blue .btn--line:hover, .on-ink .btn--line:hover { background: rgba(255, 255, 255, 0.12); }
-.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 1rem; --lift: 3px; }
+.btn--sm { min-height: 48px; padding: 8px 18px; font-size: 1.1667rem; font-weight: 800; --lift: 3px; }
 .btn .arrow { transition: transform 0.2s var(--ease); }
 .btn:hover .arrow { transform: translateX(4px); }
 
@@ -282,6 +283,46 @@ details.faq[open] > summary .plus { transform: rotate(45deg); }
   .marquee__btn { display: none; }
   .marquee__viewport { padding-block: 0; }
   .float, .spin-slow { animation: none !important; }
+}
+
+/* навыки: 7 карточек на всю ширину (4 + 3, нижний ряд растягивается) */
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid > li:last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .skills-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .skills-grid > li { grid-column: span 3; }
+  .skills-grid > li:nth-child(n + 5),
+  .skills-grid > li:last-child:nth-child(odd) { grid-column: span 4; }
+}
+
+/* аккордеон «Найдём и поддержим суперсилы» */
+.acc { border-top: 2px solid var(--ink); }
+.acc:last-child { border-bottom: 2px solid var(--ink); }
+.acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding-block: 14px; font-weight: 800; font-size: clamp(1.3rem, 2.3vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.2; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary .plus { flex: none; transition: transform 0.25s var(--ease); }
+.acc[open] > summary .plus { transform: rotate(45deg); }
+.acc > p { padding: 0 48px 24px 0; font-size: 1.125rem; line-height: 1.55; color: var(--ink-70); max-width: 56ch; }
+.acc .num { font-family: var(--font-accent); font-style: italic; font-weight: 600; color: var(--pink); margin-right: 16px; font-size: 1.5rem; }
+
+/* блог: список статей на синем, стрелка-курсор белая, «Читать» курсивом */
+.blog-list { border-bottom: 2px solid rgba(255, 255, 255, 0.35); }
+.blog-list > li { border-top: 2px solid rgba(255, 255, 255, 0.35); }
+.blog-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 32px; align-items: center; padding: clamp(22px, 3vw, 34px) 0; color: #fff; text-decoration: none; }
+.blog-title { font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
+.blog-excerpt { grid-column: 1; font-size: 1.0625rem; line-height: 1.5; color: rgba(255, 255, 255, 0.88); max-width: 62ch; }
+.blog-read { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 8px; font-size: clamp(1.25rem, 2vw, 1.5rem); white-space: nowrap; }
+.blog-read .accent { position: relative; }
+.blog-cursor { width: 22px; height: 22px; flex: none; opacity: 0; transform: translateX(-12px); transition: opacity 0.2s, transform 0.25s var(--ease); }
+.blog-link:hover .blog-cursor, .blog-link:focus-visible .blog-cursor { opacity: 1; transform: none; }
+.blog-link:hover .blog-read .accent, .blog-link:focus-visible .blog-read .accent { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 640px) {
+  .blog-link { grid-template-columns: minmax(0, 1fr); }
+  .blog-excerpt { grid-column: 1; }
+  .blog-read { grid-column: 1; grid-row: auto; }
 }
 
 /* слайдер отзывов */

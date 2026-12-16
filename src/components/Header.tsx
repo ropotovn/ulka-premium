@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sign } from "./graphics";
 
+// Три пункта меню. «Выбрать миссию» — главное действие, поэтому розовая кнопка.
 const LINKS = [
-  { href: "/about", label: "О нас" },
-  { href: "/journal", label: "Журнал" },
-  { href: "/cabinet", label: "Личный кабинет" },
+  { href: "/mission", label: "Выбрать миссию", cta: true },
+  { href: "/about", label: "О нас", cta: false },
+  { href: "/journal", label: "Блог", cta: false },
 ];
 
 export function Header() {
@@ -35,13 +36,15 @@ export function Header() {
 
         <nav className="nav" aria-label="Основная навигация">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
+            <Link
+              key={l.href}
+              href={l.href}
+              className={l.cta ? "btn btn--pink btn--sm" : undefined}
+              aria-current={isActive(l.href) ? "page" : undefined}
+            >
               {l.label}
             </Link>
           ))}
-          <Link href="/mission" className="btn btn--pink btn--sm" aria-current={isActive("/mission") ? "page" : undefined}>
-            Первая миссия
-          </Link>
         </nav>
 
         <button
@@ -63,13 +66,15 @@ export function Header() {
       {open && (
         <nav id="mobile-nav" className="mobile-nav" aria-label="Мобильная навигация">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
+            <Link
+              key={l.href}
+              href={l.href}
+              className={l.cta ? "btn btn--pink" : undefined}
+              aria-current={isActive(l.href) ? "page" : undefined}
+            >
               {l.label}
             </Link>
           ))}
-          <Link href="/mission" className="btn btn--pink" aria-current={isActive("/mission") ? "page" : undefined}>
-            Первая миссия
-          </Link>
         </nav>
       )}
     </header>

@@ -20,11 +20,14 @@ const FUTURE = [
   { when: "35 лет", line: "Перестраивается и учится новому", sit: "Профессия меняется или исчезает", kind: "stairs" as const, tone: "blue" as const },
 ];
 
-const TIMELINE = [
-  ["Сейчас", "Английский, шахматы, спорт"],
-  ["Через год", "Интересы меняются"],
-  ["Через 10 лет", "Профессии, которых сегодня ещё нет"],
-];
+const TIMELINE = ["Английский, шахматы, спорт", "Интересы меняются", "Профессии, которых сегодня ещё нет"];
+
+const POWERS = [
+  ["Чем мы отличаемся?", "Объединяем опыт психологов, педагогов, нейроучёных и игровых дизайнеров — в одном цифровом сервисе."],
+  ["Развитие вдолгую", "Помогаем исследовать интересы, сильные стороны и способы действия — без спешки и давления."],
+  ["Готовим к будущему", "Не ставим оценки и не учим готовым профессиям. Развиваем метанавыки — фундамент для разных сценариев жизни."],
+  ["Это научно?", "Опираемся на современные исследования в психологии, педагогике и развитии универсальных навыков."],
+] as const;
 
 export default function HomePage() {
   return (
@@ -60,6 +63,16 @@ export default function HomePage() {
           </div>
 
           <div className="on-blue relative" style={{ borderRadius: 28, padding: "clamp(20px,3.5vw,40px)", border: "2px solid var(--ink)" }} data-reveal="scale">
+            {/* маскот: вырезан из иллюстрации бренд-платформы, декоративный */}
+            <img
+              src="/swan.png"
+              alt=""
+              aria-hidden="true"
+              width={780}
+              height={420}
+              className="float mx-auto mb-3 block h-auto w-[210px] lg:absolute lg:-top-[92px] lg:right-[-18px] lg:mb-0 lg:w-[230px]"
+              style={{ zIndex: 2 }}
+            />
             <div className="panel panel--hard relative" style={{ padding: "clamp(18px,2.6vw,26px)" }}>
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -101,10 +114,9 @@ export default function HomePage() {
             </p>
           </div>
           <ol data-reveal data-delay="1">
-            {TIMELINE.map(([when, what], i) => (
-              <li key={when} className="grid grid-cols-[auto_1fr] items-baseline gap-5" style={{ borderTop: i ? "2px solid rgba(255,255,255,.3)" : "2px solid #fff", padding: "22px 0", opacity: i === 2 ? 1 : 0.8 }}>
-                <span className="accent" style={{ fontSize: "clamp(1.2rem,2vw,1.5rem)", minWidth: "9ch" }}>{when}</span>
-                <span style={{ fontSize: i === 2 ? "1.35rem" : "1.15rem", fontWeight: i === 2 ? 750 : 500 }}>{what}</span>
+            {TIMELINE.map((what, i) => (
+              <li key={what} style={{ borderTop: i ? "2px solid rgba(255,255,255,.3)" : "2px solid #fff", padding: "22px 0", fontSize: i === 2 ? "1.45rem" : "1.25rem", fontWeight: i === 2 ? 800 : 600, lineHeight: 1.3 }}>
+                {what}
               </li>
             ))}
             <li style={{ borderTop: "2px solid rgba(255,255,255,.3)" }} aria-hidden="true" />
@@ -118,11 +130,11 @@ export default function HomePage() {
       </section>
 
       {/* Метанавыки */}
-      <section className="section on-blue">
+      <section className="on-blue" style={{ paddingBlock: "clamp(32px,3.5vw,48px)" }}>
         <div className="wrap">
           <div className="grid items-end gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div data-reveal>
-              <p className="display" style={{ fontSize: "clamp(5rem,16vw,11rem)", lineHeight: 0.9 }}>
+              <p className="display" style={{ fontSize: "clamp(4rem,9vw,6.5rem)", lineHeight: 0.9 }}>
                 <CountUp to={39} suffix="%" />
               </p>
               <p className="h3" style={{ marginTop: 14, maxWidth: "22ch" }}>ключевых навыков работников изменится к 2030 году</p>
@@ -134,7 +146,7 @@ export default function HomePage() {
               </p>
             </div>
             <div data-reveal data-delay="1">
-              <h2 className="h1">
+              <h2 className="h1" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)" }}>
                 Пригодится фундамент:{" "}
                 <Scribble>
                   <span className="accent">метанавыки</span>
@@ -146,22 +158,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="skills-grid mt-6">
             {SKILLS.map((s, i) => (
-              <li key={s.id} className="panel lift" data-reveal data-delay={i % 4}>
-                <SkillGlyph id={s.id} className="h-12 w-12" />
-                <h3 className="h3" style={{ marginTop: 14, fontSize: "1.2rem" }}>{s.name}</h3>
-                <p className="muted small" style={{ marginTop: 6 }}>{s.what}</p>
+              <li key={s.id} className="panel lift" data-reveal data-delay={i % 4} style={{ padding: "clamp(16px,2vw,20px)" }}>
+                <div className="flex items-center gap-4">
+                  <SkillGlyph id={s.id} className="h-11 w-11 flex-none" />
+                  <h3 className="h3" style={{ fontSize: "1.15rem" }}>{s.name}</h3>
+                </div>
+                <p className="muted" style={{ marginTop: 10, fontSize: "1rem" }}>{s.what}</p>
               </li>
             ))}
-            <li className="on-ink lift" style={{ borderRadius: "var(--radius)", border: "2px solid var(--ink)", padding: "clamp(20px,3vw,32px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }} data-reveal>
-              <div>
-                <SkillGlyph id="self" className="h-12 w-12" />
-                <h3 className="h3" style={{ marginTop: 14, fontSize: "1.2rem" }}>Карта сил</h3>
-                <p className="small" style={{ marginTop: 6, color: "rgba(255,255,255,.82)" }}>Все семь сил в одной картинке — после первой миссии.</p>
-              </div>
-              <Link href="/cabinet" className="link" style={{ color: "#fff" }}>Посмотреть пример →</Link>
-            </li>
           </ul>
         </div>
       </section>
@@ -222,6 +228,34 @@ export default function HomePage() {
           <p className="muted" style={{ marginTop: 24, maxWidth: "62ch" }}>
             Первая миссия — начало маршрута. Дальше фундамент складывается из регулярной практики, а карта сил показывает, куда расти.
           </p>
+        </div>
+      </section>
+
+      {/* Суперсилы: пункты открываются вниз */}
+      <section id="superpowers" className="section on-white" style={{ borderTop: "2px solid var(--ink)" }}>
+        <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="display" style={{ fontSize: "clamp(2.4rem,5.4vw,4.4rem)" }} data-reveal>
+              Найдём и поддержим <Scribble><span className="accent pink-text">суперсилы</span></Scribble>
+            </h2>
+            <p className="lead" style={{ marginTop: 28, maxWidth: "34ch" }} data-reveal data-delay="1">
+              Помогаем понять ребёнка глубже и развивать его потенциал — в его темпе.
+            </p>
+            <p className="h3" style={{ marginTop: 18, maxWidth: "30ch" }} data-reveal data-delay="2">
+              Заботимся об устойчивом будущем ребёнка.
+            </p>
+          </div>
+          <div data-reveal data-delay="1">
+            {POWERS.map(([q, a], i) => (
+              <details key={q} className="acc" open={i === 0}>
+                <summary>
+                  <span><span className="num">0{i + 1}</span>{q}</span>
+                  <svg className="plus" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/" className="btn btn--ink">На главную</Link>
             <Link href="/mission" className="btn btn--pink">Первая миссия</Link>
-            <Link href="/journal" className="btn btn--line">Журнал</Link>
+            <Link href="/journal" className="btn btn--line">Блог</Link>
           </div>
         </div>
         <Sign className="float w-[min(50vw,240px)]" fill="#3B64FF" />
