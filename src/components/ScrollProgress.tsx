@@ -2,29 +2,23 @@
 
 import { useEffect, useRef } from "react";
 
-/** Тонкая розовая полоска вверху экрана: сколько страницы уже прочитано. */
+/** Тонкая розовая полоска под шапкой: сколько страницы уже прочитано. */
 export function ScrollProgress() {
   const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let raf = 0;
     const update = () => {
-      raf = 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
     };
-    const schedule = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
