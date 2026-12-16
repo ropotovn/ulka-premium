@@ -340,3 +340,21 @@ details.faq[open] > summary .plus { transform: rotate(45deg); }
 
 .grid > * { min-width: 0; }
 h1, h2, h3 { overflow-wrap: break-word; }
+
+/* Scroll progress — тонкая розовая полоска вверху страницы */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 90;
+  pointer-events: none;
+  background: rgba(23, 19, 49, 0.10);
+}
+.scroll-progress i {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
