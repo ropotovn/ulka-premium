@@ -35,17 +35,22 @@ export function Header() {
         </Link>
 
         <nav className="nav" aria-label="Основная навигация">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={l.cta ? "btn btn--pink btn--sm" : undefined}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              onClick={() => setOpenFor(null)}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {LINKS.map((l) =>
+            l.cta ? (
+              <a key={l.href} href={l.href} className="btn btn--pink btn--sm" onClick={() => setOpenFor(null)}>
+                {l.label}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                onClick={() => setOpenFor(null)}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <button
@@ -66,17 +71,22 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" className="mobile-nav" aria-label="Мобильная навигация">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={l.cta ? "btn btn--pink" : undefined}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              onClick={() => setOpenFor(null)}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {LINKS.map((l) =>
+            l.cta ? (
+              <a key={l.href} href={l.href} className="btn btn--pink" onClick={() => setOpenFor(null)}>
+                {l.label}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                onClick={() => setOpenFor(null)}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
       )}
     </header>
