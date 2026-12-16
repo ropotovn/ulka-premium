@@ -20,8 +20,6 @@ const FUTURE = [
   { when: "35 лет", line: "Перестраивается и учится новому", sit: "Профессия меняется или исчезает", kind: "stairs" as const, tone: "blue" as const },
 ];
 
-const TIMELINE = ["Английский, шахматы, спорт", "Интересы меняются", "Профессии, которых сегодня ещё нет"];
-
 const POWERS = [
   ["Чем мы отличаемся?", "Объединяем опыт психологов, педагогов, нейроучёных и игровых дизайнеров — в одном цифровом сервисе."],
   ["Развитие вдолгую", "Помогаем исследовать интересы, сильные стороны и способы действия — без спешки и давления."],
@@ -97,8 +95,8 @@ export default function HomePage() {
 
       {/* Проблема */}
       <section className="section on-ink">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+        <div className="wrap">
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
             <h2 className="h1" data-reveal>
               Вы вкладываете в ребёнка всё. Но мир меняется{" "}
               <Scribble>
@@ -106,23 +104,15 @@ export default function HomePage() {
               </Scribble>
               .
             </h2>
-            <p className="lead muted" style={{ marginTop: 22, maxWidth: "38ch" }} data-reveal data-delay="1">
+            <p className="lead muted" style={{ maxWidth: "44ch" }} data-reveal data-delay="1">
               Сегодня — ветеринар. Завтра — кто-то ещё. Менять увлечения не слабость: так ребёнок исследует мир.
             </p>
           </div>
-          <ol data-reveal data-delay="1">
-            {TIMELINE.map((what, i) => (
-              <li key={what} style={{ borderTop: i ? "2px solid rgba(255,255,255,.3)" : "2px solid #fff", padding: "22px 0", fontSize: i === 2 ? "1.45rem" : "1.25rem", fontWeight: i === 2 ? 800 : 600, lineHeight: 1.3 }}>
-                {what}
-              </li>
-            ))}
-            <li style={{ borderTop: "2px solid rgba(255,255,255,.3)" }} aria-hidden="true" />
-          </ol>
-        </div>
-        <div className="wrap" style={{ marginTop: "clamp(36px,5vw,64px)" }}>
-          <p className="h2" data-reveal style={{ maxWidth: "24ch" }}>
-            Остаётся одно: <span className="accent">решать, договариваться, не сдаваться.</span>
-          </p>
+          <div style={{ marginTop: "clamp(32px,4vw,52px)", paddingTop: "clamp(24px,3vw,36px)", borderTop: "2px solid rgba(255,255,255,.3)" }}>
+            <p className="h2" data-reveal data-delay="1" style={{ fontSize: "clamp(1.7rem,3.1vw,2.7rem)", maxWidth: "46ch" }}>
+              Остаётся одно: <span className="accent">решать, договариваться, не сдаваться.</span>
+            </p>
+          </div>
         </div>
       </section>
 
