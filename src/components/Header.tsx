@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Sign } from "./graphics";
 
 // Три пункта меню. «Записаться» ведёт к форме из 4 шагов на главной — розовая кнопка.
@@ -26,6 +26,25 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Если пришли с другой страницы по /#apply — сразу оказываемся у формы, без плавного скролла.
+  useEffect(() => {
+    if (pathname !== "/" || window.location.hash !== "#apply") return;
+    const t = window.setTimeout(() => {
+      document.getElementById("apply")?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [pathname]);
+
+  const onApplyClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    setOpenFor(null);
+    if (pathname !== "/") return; // с других страниц — обычный переход на /#apply
+    e.preventDefault();
+    const el = document.getElementById("apply");
+    if (!el) return;
+    history.replaceState(null, "", "#apply");
+    el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+  };
+
   return (
     <header className="site-header">
       <div className="wrap site-header__row">
@@ -37,7 +56,7 @@ export function Header() {
         <nav className="nav" aria-label="Основная навигация">
           {LINKS.map((l) =>
             l.cta ? (
-              <a key={l.href} href={l.href} className="btn btn--pink btn--sm" onClick={() => setOpenFor(null)}>
+              <a key={l.href} href={l.href} className="btn btn--pink btn--sm" onClick={onApplyClick}>
                 {l.label}
               </a>
             ) : (
@@ -73,7 +92,7 @@ export function Header() {
         <nav id="mobile-nav" className="mobile-nav" aria-label="Мобильная навигация">
           {LINKS.map((l) =>
             l.cta ? (
-              <a key={l.href} href={l.href} className="btn btn--pink" onClick={() => setOpenFor(null)}>
+              <a key={l.href} href={l.href} className="btn btn--pink" onClick={onApplyClick}>
                 {l.label}
               </a>
             ) : (
