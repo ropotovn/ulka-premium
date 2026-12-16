@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sign } from "./graphics";
 
-// Три пункта меню. «Выбрать миссию» — главное действие, поэтому розовая кнопка.
+// Три пункта меню. «Записаться» ведёт к форме из 4 шагов на главной — розовая кнопка.
 const LINKS = [
-  { href: "/mission", label: "Выбрать миссию", cta: true },
+  { href: "/#apply", label: "Записаться", cta: true },
   { href: "/about", label: "О нас", cta: false },
   { href: "/journal", label: "Блог", cta: false },
 ];
@@ -17,7 +17,7 @@ export function Header() {
   // меню считается открытым только для страницы, на которой его открыли — закрывается при переходе
   const [openFor, setOpenFor] = useState<string | null>(null);
   const open = openFor === pathname;
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(href + "/"));
 
   useEffect(() => {
     if (!open) return;
@@ -41,6 +41,7 @@ export function Header() {
               href={l.href}
               className={l.cta ? "btn btn--pink btn--sm" : undefined}
               aria-current={isActive(l.href) ? "page" : undefined}
+              onClick={() => setOpenFor(null)}
             >
               {l.label}
             </Link>
@@ -71,6 +72,7 @@ export function Header() {
               href={l.href}
               className={l.cta ? "btn btn--pink" : undefined}
               aria-current={isActive(l.href) ? "page" : undefined}
+              onClick={() => setOpenFor(null)}
             >
               {l.label}
             </Link>
